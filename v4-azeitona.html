@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlmaeGastro · Comida para todos.</title>
+<meta name="description" content="Receitas saudáveis e saborosas, desenvolvidas e validadas por médicos e nutricionistas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#3B3F26;
+  --olive-deep:#2F331E;
+  --olive-soft:#565B3A;
+  --cream:#F4EEDF;
+  --paper:#FBF8F0;
+  --sand:#E9E0CA;
+  --terra:#A84A2E;
+  --terra-dark:#8E3C23;
+  --ink:#2A2C1B;
+  --ink-soft:#55573F;
+  --on-olive:#F4EEDF;
+  --on-olive-soft:#DAD5BE;
+  --line-dark:rgba(42,44,27,.2);
+  --line-light:rgba(244,238,223,.24);
+  --field-border:#8A8868;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --wrap:1240px;
+  --gutter:clamp(20px,4vw,48px);
+  --header-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;background:var(--olive);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+main{display:block;flex:1 0 auto}
+footer{margin-top:auto}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+[id]{scroll-margin-top:calc(var(--header-h) + 20px)}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.serif{font-family:var(--serif);font-weight:400}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.on-olive :focus-visible,.site-header :focus-visible,footer :focus-visible{outline-color:var(--cream)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;border:1.5px solid transparent;font-family:var(--sans);font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--terra);color:#FFF9EC;border-color:var(--terra)}
+.btn-primary:hover{background:var(--terra-dark);border-color:var(--terra-dark)}
+.btn-ghost-light{background:transparent;color:var(--on-olive);border-color:var(--on-olive)}
+.btn-ghost-light:hover{background:var(--on-olive);color:var(--olive)}
+.btn-small{min-height:44px;padding:10px 20px;font-size:15px}
+.btn .arrow{width:16px;height:16px;flex:none}
+.btn-group{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:var(--olive);color:var(--on-olive);border-bottom:1px solid var(--line-light)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--header-h)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:28px;line-height:1;text-decoration:none;color:var(--on-olive);letter-spacing:.005em}
+.logo svg{width:30px;height:30px;flex:none}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a:not(.btn){font-size:15px;font-weight:500;text-decoration:none;color:var(--on-olive);padding:8px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.nav a:not(.btn):hover{border-bottom-color:var(--on-olive)}
+.menu-toggle{display:none;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--on-olive);background:transparent;color:var(--on-olive);font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer}
+.menu-toggle svg{width:18px;height:18px}
+
+/* Secções */
+.section{padding:clamp(72px,10vw,144px) 0}
+.on-olive{background:var(--olive);color:var(--on-olive)}
+.on-cream{background:var(--cream);color:var(--ink)}
+.on-sand{background:var(--sand);color:var(--ink)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow::before{content:"";width:36px;height:2px;background:var(--terra);flex:none}
+.on-olive .eyebrow{color:var(--on-olive)}
+.on-cream .eyebrow,.on-sand .eyebrow{color:var(--ink-soft)}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.2vw,88px);line-height:1;letter-spacing:-.012em;text-wrap:balance}
+.lead{font-size:clamp(18px,1.5vw,20px);line-height:1.6}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;background:var(--olive-soft)}
+.arch img{width:100%;height:100%;object-fit:cover}
+
+/* Hero */
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(72px,9vw,128px);position:relative;overflow:clip}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(40px,6vw,96px);align-items:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(84px,9.2vw,136px);line-height:.9;letter-spacing:-.02em;margin:28px 0 32px}
+.hero h1 span{display:block}
+.hero h1 em{font-style:italic;display:block;padding-left:.5em}
+.hero-text{max-width:34em;color:var(--on-olive);font-size:clamp(18px,1.5vw,20px);margin-bottom:40px}
+.hero-figure{position:relative;justify-self:end;width:100%;max-width:440px}
+.hero-figure .arch{aspect-ratio:3/4.1}
+.hero-figure::before{content:"";position:absolute;inset:-16px -16px 24px 16px;border:1px solid var(--line-light);border-radius:999px 999px 0 0;pointer-events:none}
+.swatches{position:absolute;left:-26px;bottom:44px;display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--cream);border-radius:999px}
+.swatches i{display:block;width:26px;height:26px;border-radius:50%}
+
+/* O projeto */
+.projeto-head{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:15em;font-size:clamp(42px,6.2vw,88px)}
+.projeto-head .eyebrow{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}
+.stat{padding:clamp(20px,3vw,40px) 0 clamp(24px,3vw,44px)}
+.stat + .stat{padding-left:clamp(16px,4vw,64px);border-left:1px solid var(--line-dark)}
+.stat-num{font-family:var(--serif);font-size:clamp(78px,20vw,260px);line-height:.86;letter-spacing:-.03em;color:var(--terra)}
+.stat-num small{font-size:.5em;letter-spacing:0;vertical-align:.52em;margin-left:.04em}
+.stat-label{margin-top:clamp(10px,1.4vw,20px);max-width:17em;font-size:clamp(15px,1.6vw,21px);line-height:1.4;font-weight:500}
+.projeto-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,112px);align-items:start}
+.projeto-figure .arch{aspect-ratio:3/4.2}
+.prose p + p{margin-top:1.2em}
+.prose p:first-child{font-family:var(--serif);font-size:clamp(26px,2.7vw,38px);line-height:1.2;letter-spacing:-.005em}
+.pills-title{margin-top:48px;padding-top:28px;border-top:1px solid var(--line-dark);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pills li{padding:9px 18px;border:1px solid var(--olive);border-radius:999px;font-size:15px;font-weight:500;line-height:1.3;color:var(--olive)}
+.pills li:last-child{border-style:dashed}
+
+/* Serviços */
+.section-head{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:clamp(40px,5vw,72px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{display:flex;flex-direction:column;background:var(--cream);color:var(--ink);border-radius:999px 999px 28px 28px;padding:14px 14px 0}
+.card .arch{aspect-ratio:1/1.08}
+.card-body{display:flex;flex-direction:column;flex:1;padding:26px clamp(8px,1.4vw,18px) 28px}
+.card-num{font-family:var(--serif);font-size:54px;line-height:1;color:var(--terra)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.5vw,36px);line-height:1.05;margin:10px 0 12px}
+.card p{font-size:16px;color:var(--ink);margin-bottom:26px}
+.card .btn{margin-top:auto;align-self:flex-start}
+.note{margin-top:28px;font-size:15px;color:var(--on-olive-soft);text-align:center}
+.panel{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center;background:var(--cream);color:var(--ink);border-radius:32px;padding:clamp(28px,5vw,72px)}
+.panel .h2{font-size:clamp(40px,4.8vw,68px)}
+
+/* Formulários */
+.form{display:grid;gap:18px}
+.field{display:grid;gap:8px}
+.field label,.q-title{font-size:15px;font-weight:600;line-height:1.35}
+.hint{font-weight:400;color:var(--ink-soft)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;min-height:52px;padding:13px 16px;border:1px solid var(--field-border);border-radius:14px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.4}
+textarea{min-height:104px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232A2C1B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--terra);outline-offset:2px;border-color:var(--terra)}
+.form .btn{justify-self:start;margin-top:6px}
+.thanks{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.1;padding:20px 0}
+.on-olive-form input{background:transparent;border-color:var(--on-olive-soft);color:var(--on-olive)}
+.on-olive-form .hint{color:var(--on-olive-soft)}
+.on-olive-form input:focus-visible{outline-color:var(--cream);border-color:var(--cream)}
+
+/* Questionário */
+.quiz-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:start}
+.quiz-intro{position:sticky;top:calc(var(--header-h) + 32px);display:grid;gap:22px}
+.quiz-intro .h2{font-size:clamp(36px,3.6vw,50px);line-height:1.04}
+.quiz-intro p{color:var(--ink)}
+.quiz-card{background:var(--paper);border:1px solid var(--line-dark);border-radius:28px;padding:clamp(22px,3.4vw,48px)}
+.quiz-cols{columns:2;column-gap:clamp(28px,3.4vw,48px)}
+.q{break-inside:avoid;page-break-inside:avoid;display:grid;gap:10px;padding-bottom:26px}
+.q-title{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline}
+.q-n{font-family:var(--serif);font-size:30px;line-height:1;color:var(--terra);min-width:1.1em}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:inline-flex}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border:1px solid var(--field-border);border-radius:999px;background:var(--paper);font-size:15px;font-weight:500;line-height:1.3;transition:background-color .15s,color .15s,border-color .15s}
+.opt input:hover + span{border-color:var(--olive)}
+.opt input:checked + span{background:var(--olive);border-color:var(--olive);color:var(--on-olive)}
+.opt input:focus-visible + span{outline:2px solid var(--terra);outline-offset:2px}
+.quiz-foot{padding-top:26px;border-top:1px solid var(--line-dark)}
+
+/* Artigos */
+.artigos-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.artigos-head .stack{display:grid;gap:24px}
+.soon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.soon{display:flex;flex-direction:column;border:1px dashed var(--field-border);border-radius:999px 999px 24px 24px;padding:14px 14px 26px;background:rgba(251,248,240,.5)}
+.soon-art{aspect-ratio:1/.92;border-radius:999px 999px 0 0;background:var(--cream);display:grid;place-items:center}
+.soon-art svg{width:42%;height:auto}
+.soon-tag{align-self:flex-start;margin:22px 10px 16px;padding:6px 14px;border-radius:999px;background:var(--olive);color:var(--on-olive);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.soon-lines{display:grid;gap:10px;margin:0 10px}
+.soon-lines i{display:block;height:10px;border-radius:999px;background:rgba(42,44,27,.14)}
+.soon-lines i:nth-child(2){width:78%}
+.soon-lines i:nth-child(3){width:46%}
+
+/* Newsletter */
+.news-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(40px,7vw,120px);align-items:center}
+.news-figure{max-width:400px;width:100%}
+.news-figure .arch{aspect-ratio:3/4}
+.news-copy{display:grid;gap:24px;max-width:600px}
+.news-copy .lead{color:var(--on-olive)}
+.news-copy .form{margin-top:12px}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+
+/* Parceiros */
+.partners{padding:clamp(48px,6vw,80px) 0}
+.partners h2{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);text-align:center;margin-bottom:28px}
+.partner-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.partner-row li{display:grid;place-items:center;height:88px;border:1px dashed var(--field-border);border-radius:16px;font-size:14px;color:var(--ink-soft)}
+
+/* Footer */
+.site-footer{background:var(--olive);color:var(--on-olive);padding:clamp(56px,7vw,96px) 0 32px}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;padding-bottom:40px;border-bottom:1px solid var(--line-light)}
+.footer-brand{font-family:var(--serif);font-size:clamp(52px,9vw,128px);line-height:.9;letter-spacing:-.02em}
+.footer-tag{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,34px);margin-top:14px}
+.footer-nav{display:grid;gap:10px;justify-items:start}
+.footer-nav a{font-size:16px;font-weight:500;text-decoration:none;border-bottom:1px solid transparent}
+.footer-nav a:hover{border-bottom-color:var(--on-olive)}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-top:24px;font-size:14px;color:var(--on-olive-soft)}
+
+/* Responsivo */
+@media (max-width:1000px){
+  .menu-toggle{display:inline-flex}
+  .nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter) 24px;background:var(--olive);border-bottom:1px solid var(--line-light)}
+  .site-header.open .nav{display:flex}
+  .nav a:not(.btn){padding:16px 0;font-size:18px;border-bottom:1px solid var(--line-light)}
+  .nav .btn{margin-top:20px;width:100%}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero h1{font-size:clamp(60px,17vw,132px)}
+  .hero-figure{justify-self:center;max-width:380px;margin-top:8px}
+  .projeto-body{grid-template-columns:minmax(0,1fr)}
+  .projeto-figure{max-width:420px}
+  .panel{grid-template-columns:minmax(0,1fr)}
+  .quiz-grid{grid-template-columns:minmax(0,1fr)}
+  .quiz-intro{position:static;max-width:36em}
+  .artigos-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .news-grid{grid-template-columns:minmax(0,1fr)}
+  .news-figure{max-width:320px}
+  .partner-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-top{grid-template-columns:minmax(0,1fr);align-items:start}
+}
+@media (max-width:760px){
+  .cards,.soon-grid{grid-template-columns:minmax(0,1fr);max-width:440px;margin-left:auto;margin-right:auto}
+  .quiz-cols{columns:1}
+  .form-row{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .btn-group{flex-direction:column}
+  .btn-group .btn{width:100%}
+  .form .btn{width:100%;justify-self:stretch}
+  .card .btn{align-self:stretch}
+  .hero-figure{max-width:300px}
+  .hero-figure::before{inset:-12px -12px 20px 12px}
+  .swatches{left:-18px;bottom:32px;padding:9px;gap:6px}
+  .swatches i{width:20px;height:20px}
+  .partner-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .partner-row li:last-child{grid-column:1/-1}
+  .panel{border-radius:24px}
+  .logo{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="AlmaeGastro, voltar ao início">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" stroke="#F4EEDF" stroke-width="1.4"/>
+        <path d="M16 25C10.5 21.5 9.5 14 16 7c6.5 7 5.500 14.500 0 18z" fill="#F4EEDF"/>
+        <path d="M16 25V12" stroke="#3B3F26" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      AlmaeGastro
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 5.500h14M2 12.500h14"/></svg>
+      Menu
+    </button>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="#projeto">O projeto</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#questionario">Questionário</a>
+      <a href="#artigos">Artigos</a>
+      <a class="btn btn-primary btn-small" href="#newsletter">Subscrever newsletter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. Hero -->
+  <section class="hero on-olive">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Nutrição funcional para a saúde digestiva</p>
+        <h1><span>Comida para</span> <em>todos.</em></h1>
+        <p class="hero-text">Receitas saudáveis e saborosas, desenvolvidas e validadas por médicos e nutricionistas. Para quem vive com perturbações gastrointestinais e para quem procura apenas comer bem, com conveniência.</p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#questionario">Responder ao questionário
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="btn btn-ghost-light" href="#servicos">Conhecer os serviços</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="arch">
+          <img src="https://images.unsplash.com/photo-1611002306463-3fa146394d39?w=900&q=75&auto=format&fit=crop" width="900" height="1230" alt="Pera pousada sobre linho branco e uma base de palha, com luz natural suave" fetchpriority="high">
+        </div>
+        <div class="swatches" aria-hidden="true">
+          <i style="background:#E9E0CA"></i>
+          <i style="background:#C9A77C"></i>
+          <i style="background:#A84A2E"></i>
+          <i style="background:#565B3A"></i>
+          <i style="background:#2F331E"></i>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. O projeto -->
+  <section class="section on-cream" id="projeto">
+    <div class="wrap">
+      <div class="projeto-head">
+        <p class="eyebrow">O projeto</p>
+        <h2 class="h2">Alimentação, intestino, imunidade</h2>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <p class="stat-num">70<small>%</small></p>
+          <p class="stat-label">do sistema imunitário está associado ao intestino</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">75<small>%</small></p>
+          <p class="stat-label">das células imunitárias do organismo encontram-se aqui</p>
+        </div>
+      </div>
+
+      <div class="projeto-body">
+        <figure class="projeto-figure">
+          <div class="arch">
+            <img src="https://images.unsplash.com/photo-1612362426802-dcc0ccd25f64?w=900&q=75&auto=format&fit=crop" width="900" height="1260" loading="lazy" alt="Legumes variados vistos de cima sobre fundo cinzento: cenoura, couve roxa, curgete e pimento">
+          </div>
+        </figure>
+        <div>
+          <div class="prose">
+            <p>Sabia que o trato gastrointestinal desempenha um papel central na imunidade? A chave: alimentação, intestino, imunidade.</p>
+            <p>Os problemas digestivos afetam o bem-estar diário, com impacto na qualidade de vida, produtividade, saúde mental, sono, comportamento alimentar e metabolismo.</p>
+            <p>Este projeto nasce para facilitar a vida a todas as pessoas. Apresentamos soluções alimentares especializadas para doenças e perturbações gastrointestinais, mas também para quem não apresenta condições específicas e procura apenas conveniência, aliada a uma alimentação saudável e saborosa, que vai ao encontro de diferentes gostos.</p>
+          </div>
+          <h3 class="pills-title">Receitas pensadas para</h3>
+          <ul class="pills">
+            <li>Síndrome do Intestino Irritável (SII)</li>
+            <li>Refluxo Gastroesofágico</li>
+            <li>Gastrite</li>
+            <li>Obstipação</li>
+            <li>Dispepsia</li>
+            <li>Intolerância à Histamina</li>
+            <li>Outras que nos queira apresentar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Serviços -->
+  <section class="section on-olive" id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Serviços</p>
+        <h2 class="h2">Três formas de comer melhor</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="arch">
+            <img src="https://images.unsplash.com/photo-1752028935876-7a396a81f9d1?w=800&q=75&auto=format&fit=crop" width="800" height="864" loading="lazy" alt="Tábua com espargos, tomate cereja, pepino e alho francês sobre fundo claro">
+          </div>
+          <div class="card-body">
+            <span class="card-num" aria-hidden="true">01</span>
+            <h3>Subscrição de receitas</h3>
+            <p>Receitas adaptadas às suas necessidades, todas as semanas, com lista de compras incluída.</p>
+            <a class="btn btn-primary btn-small" href="#interesse" data-servico="Subscrição de receitas">Quero saber mais</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="arch">
+            <img src="https://images.unsplash.com/photo-1791318473619-02bf012e5d07?w=800&q=75&auto=format&fit=crop" width="800" height="864" loading="lazy" alt="Avó e neta a cozinhar juntas, a rir">
+          </div>
+          <div class="card-body">
+            <span class="card-num" aria-hidden="true">02</span>
+            <h3>Workshops e comunidade</h3>
+            <p>Cursos e encontros para aprender a cozinhar para si e para toda a família.</p>
+            <a class="btn btn-primary btn-small" href="#interesse" data-servico="Workshops e comunidade">Quero saber mais</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="arch">
+            <img src="https://images.unsplash.com/photo-1618449233264-95366c6f5048?w=800&q=75&auto=format&fit=crop" width="800" height="864" loading="lazy" alt="Travessa com salada de massa e legumes, com luz quente">
+          </div>
+          <div class="card-body">
+            <span class="card-num" aria-hidden="true">03</span>
+            <h3>Cozinheiro em casa</h3>
+            <p>Um cozinheiro prepara as receitas em sua casa. Pode levar os ingredientes e as embalagens.</p>
+            <a class="btn btn-primary btn-small" href="#interesse" data-servico="Cozinheiro em casa">Quero saber mais</a>
+          </div>
+        </article>
+      </div>
+      <p class="note">Preços e modalidades em breve.</p>
+
+      <div class="panel" id="interesse">
+        <h2 class="h2">Diga-nos o que procura</h2>
+        <form class="form" onsubmit="return obrigado(event,'Obrigado. Entramos em contacto em breve.')">
+          <div class="field">
+            <label for="int-nome">Nome</label>
+            <input type="text" id="int-nome" name="nome" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="int-email">Email</label>
+            <input type="email" id="int-email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="int-servico">Serviço que lhe interessa</label>
+            <select id="int-servico" name="servico">
+              <option>Subscrição de receitas</option>
+              <option>Workshops e comunidade</option>
+              <option>Cozinheiro em casa</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">Quero saber mais</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Questionário -->
+  <section class="section on-cream" id="questionario">
+    <div class="wrap quiz-grid">
+      <div class="quiz-intro">
+        <p class="eyebrow">Questionário</p>
+        <h2 class="h2">Diga-nos quais são os seus objetivos e nós ajudamos</h2>
+        <p>Nove perguntas rápidas. As respostas são anónimas e ajudam-nos a preparar receitas e menus à sua medida.</p>
+      </div>
+
+      <div class="quiz-card">
+        <form onsubmit="return obrigado(event,'Obrigado pelas suas respostas.')">
+          <div class="quiz-cols">
+
+            <div class="q" role="radiogroup" aria-labelledby="q1">
+              <p class="q-title" id="q1"><span class="q-n" aria-hidden="true">1</span><span>Género</span></p>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="genero" value="Feminino"><span>Feminino</span></label>
+                <label class="opt"><input type="radio" name="genero" value="Masculino"><span>Masculino</span></label>
+              </div>
+            </div>
+
+            <div class="q">
+              <label class="q-title" for="q2"><span class="q-n" aria-hidden="true">2</span><span>Idade</span></label>
+              <input type="number" id="q2" name="idade" min="0" max="120" inputmode="numeric">
+            </div>
+
+            <div class="q">
+              <label class="q-title" for="q3"><span class="q-n" aria-hidden="true">3</span><span>Tem algum problema diagnosticado?</span></label>
+              <input type="text" id="q3" name="diagnostico">
+            </div>
+
+            <div class="q" role="group" aria-labelledby="q4">
+              <p class="q-title" id="q4"><span class="q-n" aria-hidden="true">4</span><span>Qual a maior dificuldade que sente?</span></p>
+              <div class="opts">
+                <label class="opt"><input type="checkbox" name="dificuldade" value="Refluxo"><span>Refluxo</span></label>
+                <label class="opt"><input type="checkbox" name="dificuldade" value="Síndrome do cólon irritável"><span>Síndrome do cólon irritável</span></label>
+                <label class="opt"><input type="checkbox" name="dificuldade" value="Intolerância à histamina"><span>Intolerância à histamina</span></label>
+                <label class="opt"><input type="checkbox" name="dificuldade" value="Dispepsia"><span>Dispepsia</span></label>
+                <label class="opt"><input type="checkbox" name="dificuldade" value="Receitas para todos em casa"><span>Encontrar receitas que sirvam para todos em casa</span></label>
+                <label class="opt"><input type="checkbox" name="dificuldade" value="Outra"><span>Outra</span></label>
+              </div>
+            </div>
+
+            <div class="q">
+              <label class="q-title" for="q5"><span class="q-n" aria-hidden="true">5</span><span>Quais os sintomas que sente mais frequentemente e que gostava de evitar?</span></label>
+              <textarea id="q5" name="sintomas" rows="3"></textarea>
+            </div>
+
+            <div class="q">
+              <label class="q-title" for="q6"><span class="q-n" aria-hidden="true">6</span><span>Quais as refeições ou momentos do dia mais problemáticos?</span></label>
+              <input type="text" id="q6" name="momentos">
+            </div>
+
+            <div class="q">
+              <label class="q-title" for="q7"><span class="q-n" aria-hidden="true">7</span><span>Tem intolerâncias conhecidas?</span></label>
+              <input type="text" id="q7" name="intolerancias">
+            </div>
+
+            <div class="q">
+              <label class="q-title" for="q8"><span class="q-n" aria-hidden="true">8</span><span>Indique, por favor, alimentos de que não gosta.</span></label>
+              <input type="text" id="q8" name="alimentos">
+            </div>
+
+            <div class="q" role="group" aria-labelledby="q9">
+              <p class="q-title" id="q9"><span class="q-n" aria-hidden="true">9</span><span>Quais os objetivos que pretende atingir com este serviço?</span></p>
+              <div class="opts">
+                <label class="opt"><input type="checkbox" name="objetivos" value="Melhorias físicas"><span>Melhorias físicas</span></label>
+                <label class="opt"><input type="checkbox" name="objetivos" value="Receitas equilibradas"><span>Receitas equilibradas</span></label>
+                <label class="opt"><input type="checkbox" name="objetivos" value="Conveniência"><span>Conveniência</span></label>
+                <label class="opt"><input type="checkbox" name="objetivos" value="Mais saúde"><span>Mais saúde</span></label>
+                <label class="opt"><input type="checkbox" name="objetivos" value="Outro"><span>Outro</span></label>
+              </div>
+            </div>
+
+          </div>
+          <div class="quiz-foot btn-group">
+            <button class="btn btn-primary" type="submit">Enviar respostas</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Artigos -->
+  <section class="section on-sand" id="artigos">
+    <div class="wrap">
+      <div class="artigos-head">
+        <div class="stack">
+          <p class="eyebrow">Artigos</p>
+          <h2 class="h2">Artigos e dicas</h2>
+        </div>
+        <p class="lead">Informação útil sobre saúde digestiva, de entidades e especialistas.</p>
+      </div>
+
+      <div class="soon-grid">
+        <article class="soon">
+          <div class="soon-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+              <path d="M50 88C28 74 24 44 50 14c26 30 22 60 0 74z" fill="#565B3A"/>
+              <path d="M50 88V34M50 54l-11-9M50 66l12-10" stroke="#F4EEDF" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="soon-tag">Em breve</span>
+          <div class="soon-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        </article>
+        <article class="soon">
+          <div class="soon-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+              <path d="M50 30c-9 0-13 9-14 18-1 8-8 12-8 22 0 12 10 20 22 20s22-8 22-20c0-10-7-14-8-22-1-9-5-18-14-18z" fill="#C9A77C"/>
+              <path d="M50 30c0-8 3-13 8-16" stroke="#3B3F26" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M56 19c6-5 14-4 17 0-5 5-12 5-17 0z" fill="#565B3A"/>
+            </svg>
+          </div>
+          <span class="soon-tag">Em breve</span>
+          <div class="soon-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        </article>
+        <article class="soon">
+          <div class="soon-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+              <path d="M18 52h64c0 19-14 32-32 32S18 71 18 52z" fill="#A84A2E"/>
+              <path d="M14 52h72" stroke="#3B3F26" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M38 40c-4-6 4-9 0-16M52 40c-4-6 4-9 0-16M66 40c-4-6 4-9 0-16" stroke="#565B3A" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="soon-tag">Em breve</span>
+          <div class="soon-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Newsletter -->
+  <section class="section on-olive" id="newsletter">
+    <div class="wrap news-grid">
+      <figure class="news-figure">
+        <div class="arch">
+          <img src="https://images.unsplash.com/photo-1683621284476-549af8467c8d?w=800&q=75&auto=format&fit=crop" width="800" height="1067" loading="lazy" alt="Família de várias gerações a cozinhar junta">
+        </div>
+      </figure>
+      <div class="news-copy">
+        <p class="eyebrow">Newsletter</p>
+        <h2 class="h2">Receba as novidades</h2>
+        <p class="lead">Dicas, receitas e novidades do projeto, diretamente no seu email.</p>
+        <form class="form on-olive-form" onsubmit="return obrigado(event,'Obrigado. A sua subscrição ficou registada.')">
+          <div class="form-row">
+            <div class="field">
+              <label for="nl-nome">Nome</label>
+              <input type="text" id="nl-nome" name="nome" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="nl-email">Email</label>
+              <input type="email" id="nl-email" name="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="nl-tel">Telefone <span class="hint">(opcional, se quiser ser contactado por esta via)</span></label>
+            <input type="tel" id="nl-tel" name="telefone" autocomplete="tel">
+          </div>
+          <button class="btn btn-primary" type="submit">Subscrever</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Parceiros -->
+  <section class="partners on-cream" aria-labelledby="parceiros-titulo">
+    <div class="wrap">
+      <h2 id="parceiros-titulo">Parceiros</h2>
+      <ul class="partner-row">
+        <li>Logótipo</li>
+        <li>Logótipo</li>
+        <li>Logótipo</li>
+        <li>Logótipo</li>
+        <li>Logótipo</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand">AlmaeGastro</p>
+        <p class="footer-tag">Comida para todos.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navegação do rodapé">
+        <a href="#projeto">O projeto</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#questionario">Questionário</a>
+        <a href="#newsletter">Newsletter</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AlmaeGastro</p>
+      <p>Rascunho de design. Os formulários ainda não guardam dados.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function obrigado(e,msg){
+  e.preventDefault();
+  var p=document.createElement('p');
+  p.className='thanks';
+  p.setAttribute('role','status');
+  p.setAttribute('tabindex','-1');
+  p.textContent=msg;
+  e.target.replaceWith(p);
+  p.focus({preventScroll:true});
+  return false;
+}
+(function(){
+  var header=document.querySelector('.site-header');
+  var toggle=document.querySelector('.menu-toggle');
+  function close(){header.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
+  toggle.addEventListener('click',function(){
+    var open=header.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',close);});
+  document.querySelectorAll('[data-servico]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var s=document.getElementById('int-servico');
+      if(s){s.value=a.getAttribute('data-servico');}
+    });
+  });
+})();
+</script>
+</body>
+</html>

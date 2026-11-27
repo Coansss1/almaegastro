@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlmaeGastro · Comida para todos.</title>
+<meta name="description" content="Receitas saudáveis e saborosas, desenvolvidas e validadas por médicos e nutricionistas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF9F4;
+  --cream-2:#F5F1E8;
+  --white:#FFFFFF;
+  --lav:#EDE9F6;
+  --lav-2:#DCD4EE;
+  --green:#E6F0E4;
+  --green-2:#CFE2CC;
+  --plum:#43345A;
+  --plum-dark:#2F2540;
+  --text:#534B63;
+  --muted:#6B6280;
+  --sage:#4A6650;
+  --line:#E3DEEC;
+  --r-xl:56px;
+  --r-lg:32px;
+  --r-md:20px;
+  --shadow:0 1px 2px rgba(67,52,90,.04),0 12px 32px -12px rgba(67,52,90,.12);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;background:#2F2540;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--cream);color:var(--text);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+main{flex:1 0 auto;width:100%}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,fieldset,legend{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+ul{list-style:none}
+a{color:inherit}
+h1,h2,h3{color:var(--plum);font-weight:500;letter-spacing:-.03em;line-height:1.08}
+h1{font-size:clamp(2.9rem,7.2vw,5.25rem);letter-spacing:-.04em;line-height:1}
+h2{font-size:clamp(1.95rem,4.2vw,3.1rem)}
+h3{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
+section[id],#interesse{scroll-margin-top:104px}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.82rem;font-weight:600;letter-spacing:.04em;color:var(--sage);
+  background:var(--green);padding:8px 16px;border-radius:999px;
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.lead{font-size:1.12rem;color:var(--text);max-width:36em}
+
+/* Botões */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:54px;padding:14px 28px;border-radius:999px;border:1.5px solid var(--plum);
+  background:var(--plum);color:#fff;font:inherit;font-weight:600;font-size:1rem;line-height:1.2;
+  text-decoration:none;cursor:pointer;text-align:center;
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease,color .2s ease;
+}
+.btn:hover{background:var(--plum-dark);border-color:var(--plum-dark);transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(47,37,64,.5)}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--plum);border-color:var(--lav-2)}
+.btn.ghost:hover{background:#fff;border-color:var(--plum);color:var(--plum)}
+.btn.small{min-height:46px;padding:10px 22px;font-size:.94rem}
+.btn-group{display:flex;flex-wrap:wrap;gap:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8E7BB5;outline-offset:3px}
+
+/* Manchas de fundo */
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+.has-blobs{position:relative;overflow:hidden}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;width:100%;
+  background:rgba(251,249,244,.84);
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid rgba(227,222,236,.7);
+}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--plum);font-weight:600;font-size:1.22rem;letter-spacing:-.03em}
+.logo svg{flex:none}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a.link{
+  text-decoration:none;color:var(--text);font-weight:500;font-size:.96rem;
+  padding:10px 16px;border-radius:999px;transition:background .2s ease,color .2s ease;
+}
+.nav a.link:hover{background:var(--lav);color:var(--plum)}
+.nav .btn{margin-left:10px}
+.menu-btn{
+  display:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;
+  border:1.5px solid var(--lav-2);background:#fff;color:var(--plum);cursor:pointer;padding:0;
+}
+
+/* Hero */
+.hero{padding:72px 0 104px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+.hero-grid>*{min-width:0}
+.hero h1{margin:26px 0 24px}
+.hero .lead{margin-bottom:36px;font-size:1.18rem}
+.hero-media{position:relative;justify-self:end;width:100%;max-width:520px}
+.hero-media::before{
+  content:"";position:absolute;inset:-22px -22px 22px 22px;z-index:0;
+  background:var(--lav);border-radius:46% 54% 52% 48% / 44% 46% 54% 56%;
+}
+.hero-media::after{
+  content:"";position:absolute;width:112px;height:112px;left:-28px;bottom:36px;z-index:2;
+  background:var(--green-2);border-radius:58% 42% 48% 52% / 50% 56% 44% 50%;
+  border:8px solid var(--cream);
+}
+.hero-media img{
+  position:relative;z-index:1;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;
+  border-radius:54% 46% 44% 56% / 46% 52% 48% 54%;
+  box-shadow:0 30px 60px -30px rgba(67,52,90,.35);
+}
+
+/* Campos de secção */
+.field{margin:0 24px;border-radius:var(--r-xl);padding:104px 0}
+.field.lav{background:var(--lav)}
+.field.green{background:var(--green)}
+.plain{padding:112px 0}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head h2+p{margin-top:18px}
+.sec-head.center{text-align:center;margin-inline:auto}
+.sec-head.center .lead{margin-inline:auto}
+
+/* O projeto */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.proj-grid>*{min-width:0}
+.proj-text p{margin-bottom:20px}
+.proj-text p:first-child{font-size:1.3rem;line-height:1.45;color:var(--plum);letter-spacing:-.015em}
+.proj-text p:last-child{margin-bottom:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.stat{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:var(--r-lg);padding:30px 28px 28px}
+.stat strong{display:block;color:var(--plum);font-weight:500;font-size:clamp(3rem,5.4vw,4.4rem);letter-spacing:-.05em;line-height:1}
+.stat span{display:block;margin-top:14px;font-size:.98rem;line-height:1.45;color:var(--text)}
+.proj-photo{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r-lg)}
+.for{margin-top:64px;padding-top:44px;border-top:1px solid rgba(67,52,90,.12)}
+.for h3{font-size:1.05rem;font-weight:600;letter-spacing:0;margin-bottom:20px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills li{background:#fff;color:var(--plum);font-weight:500;font-size:.96rem;line-height:1.3;padding:11px 20px;border-radius:999px;border:1px solid rgba(67,52,90,.08)}
+.pills li:last-child{background:transparent;border:1.5px dashed rgba(67,52,90,.4)}
+
+/* Serviços */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:34px 30px 30px;
+  display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow);
+}
+.card .icon{width:60px;height:60px;border-radius:22px;display:grid;place-items:center;margin-bottom:26px;color:var(--plum)}
+.card:nth-child(1) .icon{background:var(--lav)}
+.card:nth-child(2) .icon{background:var(--green);color:var(--sage)}
+.card:nth-child(3) .icon{background:var(--cream-2)}
+.card h3{margin-bottom:12px}
+.card p{margin-bottom:28px;font-size:1rem}
+.card .btn{margin-top:auto;align-self:flex-start}
+.note{margin-top:22px;text-align:center;font-size:.92rem;color:var(--muted)}
+
+.interest{
+  margin-top:72px;background:var(--green);border-radius:var(--r-lg);padding:56px;
+  display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;position:relative;overflow:hidden;
+}
+.interest>*{position:relative;z-index:1;min-width:0}
+.interest h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+
+/* Formulários */
+.form{display:grid;gap:18px}
+.form.cols{grid-template-columns:1fr 1fr}
+.form .full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:8px;min-width:0}
+.f label,.f legend,.q-label{font-weight:600;font-size:.95rem;color:var(--plum);line-height:1.35}
+.hint{font-weight:400;color:var(--muted);font-size:.88rem}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+  width:100%;font:inherit;font-size:1rem;color:var(--plum);background:#fff;
+  border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;min-height:54px;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+textarea{min-height:104px;resize:vertical;line-height:1.5}
+select{
+  appearance:none;-webkit-appearance:none;padding-right:48px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'%3E%3Cpath d='M1 1.5l6 6 6-6' stroke='%2343345A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 20px center;
+}
+input:hover,select:hover,textarea:hover{border-color:var(--lav-2)}
+input:focus,select:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 4px rgba(142,123,181,.2);outline:none}
+.form .btn{justify-self:start}
+
+.thanks{
+  display:flex;align-items:center;gap:18px;background:#fff;border-radius:var(--r-md);
+  padding:28px 30px;color:var(--plum);font-weight:500;font-size:1.15rem;line-height:1.4;
+  border:1px solid var(--line);
+}
+.thanks:focus{outline:none}
+.thanks svg{flex:none}
+
+/* Questionário */
+.quiz{background:#fff;border-radius:var(--r-lg);padding:52px;box-shadow:var(--shadow);max-width:960px;margin-inline:auto}
+.quiz .form{gap:30px 28px}
+.q-label{display:flex;gap:12px;align-items:flex-start;margin-bottom:4px}
+.num{
+  flex:none;width:28px;height:28px;border-radius:50%;background:var(--lav);color:var(--plum);
+  font-size:.82rem;font-weight:600;display:grid;place-items:center;margin-top:-2px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:inline-flex;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.chip span{
+  display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:999px;
+  background:var(--cream);border:1.5px solid var(--line);color:var(--plum);font-weight:500;font-size:.96rem;line-height:1.3;
+  transition:background .2s ease,border-color .2s ease;
+}
+.chip span::before{content:"";flex:none;width:16px;height:16px;border-radius:5px;border:1.5px solid #9C92B3;background:#fff;transition:all .2s ease}
+.chip input[type=radio]+span::before{border-radius:50%}
+.chip:hover span{border-color:var(--lav-2);background:#fff}
+.chip input:checked+span{background:var(--lav);border-color:var(--plum)}
+.chip input:checked+span::before{background:var(--plum);border-color:var(--plum);box-shadow:inset 0 0 0 3px #fff}
+.chip input:focus-visible+span{outline:3px solid #8E7BB5;outline-offset:3px}
+.quiz-foot{padding-top:6px}
+.quiz .thanks{background:var(--green);border-color:transparent}
+
+/* Artigos */
+.article{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 14px 30px;min-width:0}
+.article .ph{height:190px;border-radius:22px;display:grid;place-items:center;position:relative}
+.article:nth-child(1) .ph{background:linear-gradient(140deg,var(--lav),#F6F3FB)}
+.article:nth-child(2) .ph{background:linear-gradient(140deg,var(--green),#F3F8F2)}
+.article:nth-child(3) .ph{background:linear-gradient(140deg,var(--cream-2),#FBF9F4)}
+.article .ph svg{opacity:.55}
+.badge{
+  position:absolute;top:14px;left:14px;background:#fff;color:var(--plum);font-size:.82rem;font-weight:600;
+  padding:7px 14px;border-radius:999px;
+}
+.article .bars{padding:26px 16px 0;display:grid;gap:12px}
+.article .bars i{display:block;height:12px;border-radius:999px;background:var(--cream-2)}
+.article .bars i:nth-child(1){width:82%;height:16px;background:var(--lav)}
+.article .bars i:nth-child(2){width:100%}
+.article .bars i:nth-child(3){width:58%}
+
+/* Newsletter */
+.news{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.news>*{min-width:0}
+.news h2{margin-bottom:16px}
+.news .lead{margin-bottom:36px}
+.news-photo{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:44% 56% 50% 50% / 52% 46% 54% 48%}
+.news .form{max-width:520px}
+.news .thanks{max-width:520px}
+
+/* Parceiros */
+.partners{padding:88px 0 104px}
+.partners h2{font-size:.9rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:30px}
+.logos{display:flex;flex-wrap:wrap;gap:16px}
+.logos li{
+  flex:1 1 150px;height:92px;border-radius:var(--r-md);border:1.5px dashed #CFC8DD;background:rgba(255,255,255,.6);
+  display:grid;place-items:center;color:var(--muted);font-size:.9rem;font-weight:500;
+}
+
+/* Footer */
+footer{margin-top:auto;background:#2F2540;color:#D9D1E8;padding:72px 0 40px;width:100%}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.14)}
+.foot-brand .logo{color:#fff;font-size:1.35rem}
+.foot-brand p{margin-top:12px;color:#D9D1E8;font-size:1.05rem}
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 8px}
+.foot-nav a{text-decoration:none;color:#EFEAF7;font-weight:500;font-size:.98rem;padding:10px 16px;border-radius:999px;transition:background .2s ease}
+.foot-nav a:hover{background:rgba(255,255,255,.1)}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding-top:28px;font-size:.88rem;color:#C4BAD8}
+
+/* Responsivo */
+@media (max-width:1040px){
+  .menu-btn{display:inline-flex}
+  .nav{
+    display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:4px;
+    background:#fff;border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:0 24px 48px -20px rgba(67,52,90,.3);
+  }
+  .nav.open{display:flex}
+  .nav a.link{padding:14px 18px;font-size:1.02rem}
+  .nav .btn{margin:8px 0 0}
+}
+@media (max-width:920px){
+  .hero{padding:48px 0 80px}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero-media{justify-self:center;max-width:460px;width:calc(100% - 44px)}
+  .hero-media img{aspect-ratio:1/1}
+  .proj-grid{grid-template-columns:1fr;gap:44px}
+  .interest{grid-template-columns:1fr;gap:28px;padding:44px}
+  .news{grid-template-columns:1fr;gap:48px}
+  .news-photo{max-width:420px;margin-inline:auto;order:2}
+  .field{padding:80px 0;border-radius:44px;margin:0 16px}
+  .plain{padding:88px 0}
+  .quiz{padding:40px}
+}
+@media (max-width:760px){
+  .cards{grid-template-columns:1fr}
+  .card .btn{align-self:stretch}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 40px)}
+  .header-in{min-height:68px}
+  .field{margin:0 8px;border-radius:32px;padding:64px 0}
+  .field .wrap{width:calc(100% - 32px)}
+  .plain{padding:72px 0}
+  .sec-head{margin-bottom:40px}
+  .hero{padding:36px 0 68px}
+  .hero .lead{font-size:1.06rem}
+  .hero-media::after{width:84px;height:84px;left:-18px;border-width:6px}
+  .btn-group{flex-direction:column}
+  .btn-group .btn,.form .btn{width:100%;justify-self:stretch}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:22px 18px;border-radius:24px}
+  .stat span{font-size:.9rem}
+  .proj-text p:first-child{font-size:1.16rem}
+  .for{margin-top:48px;padding-top:36px}
+  .interest{padding:32px 22px;margin-top:56px;border-radius:28px}
+  .form.cols{grid-template-columns:1fr}
+  .quiz{padding:28px 20px;border-radius:26px}
+  .thanks{padding:22px;font-size:1.05rem}
+  .logos li{flex-basis:130px;height:80px}
+  .partners{padding:64px 0 80px}
+  footer{padding:56px 0 32px}
+  .foot-nav{margin-left:-16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="#topo" aria-label="AlmaeGastro, voltar ao início">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <rect width="34" height="34" rx="12" fill="#E6F0E4"/>
+        <path d="M17 26.5c-5-1.6-8-5.4-8-10.4 3.6-.5 6.4.8 8 3.6 1.6-2.8 4.4-4.1 8-3.6 0 5-3 8.800-8 10.400z" fill="#43345A"/>
+        <circle cx="17" cy="10.500" r="3" fill="#4A6650"/>
+      </svg>
+      AlmaeGastro
+    </a>
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a class="link" href="#projeto">O projeto</a>
+      <a class="link" href="#servicos">Serviços</a>
+      <a class="link" href="#questionario">Questionário</a>
+      <a class="link" href="#artigos">Artigos</a>
+      <a class="btn small" href="#newsletter">Subscrever newsletter</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- 1. Hero -->
+  <section class="hero has-blobs" aria-labelledby="h-hero">
+    <div class="blob" style="width:520px;height:520px;background:#EDE9F6;top:-180px;left:-160px;opacity:.9"></div>
+    <div class="blob" style="width:460px;height:460px;background:#E6F0E4;bottom:-200px;left:32%;opacity:.9"></div>
+    <div class="blob" style="width:380px;height:380px;background:#F3EBDD;top:-80px;right:-120px;opacity:.8"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Nutrição funcional para a saúde digestiva</p>
+        <h1 id="h-hero">Comida para todos.</h1>
+        <p class="lead">Receitas saudáveis e saborosas, desenvolvidas e validadas por médicos e nutricionistas. Para quem vive com perturbações gastrointestinais e para quem procura apenas comer bem, com conveniência.</p>
+        <div class="btn-group">
+          <a class="btn" href="#questionario">Responder ao questionário</a>
+          <a class="btn ghost" href="#servicos">Conhecer os serviços</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1611002306463-3fa146394d39?w=1100&q=75&auto=format&fit=crop" width="1100" height="1375" alt="Pera pousada sobre linho branco e uma base de palha, em luz natural suave">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. O projeto -->
+  <section id="projeto" class="field lav has-blobs" aria-labelledby="h-projeto">
+    <div class="blob" style="width:420px;height:420px;background:#FBF9F4;top:-140px;right:-80px;opacity:.75"></div>
+    <div class="blob" style="width:360px;height:360px;background:#E6F0E4;bottom:-140px;left:-100px;opacity:.8"></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-projeto">Alimentação, intestino, imunidade</h2>
+      </div>
+      <div class="proj-grid">
+        <div>
+          <div class="stats">
+            <div class="stat"><strong>70%</strong><span>do sistema imunitário está associado ao intestino</span></div>
+            <div class="stat"><strong>75%</strong><span>das células imunitárias do organismo encontram-se aqui</span></div>
+          </div>
+          <img class="proj-photo" loading="lazy" src="https://images.unsplash.com/photo-1683621284476-549af8467c8d?w=1000&q=75&auto=format&fit=crop" width="1000" height="625" alt="Família de várias gerações a cozinhar junta na cozinha">
+        </div>
+        <div class="proj-text">
+          <p>Sabia que o trato gastrointestinal desempenha um papel central na imunidade? A chave: alimentação, intestino, imunidade.</p>
+          <p>Os problemas digestivos afetam o bem-estar diário, com impacto na qualidade de vida, produtividade, saúde mental, sono, comportamento alimentar e metabolismo.</p>
+          <p>Este projeto nasce para facilitar a vida a todas as pessoas. Apresentamos soluções alimentares especializadas para doenças e perturbações gastrointestinais, mas também para quem não apresenta condições específicas e procura apenas conveniência, aliada a uma alimentação saudável e saborosa, que vai ao encontro de diferentes gostos.</p>
+        </div>
+      </div>
+      <div class="for">
+        <h3>Receitas pensadas para</h3>
+        <ul class="pills">
+          <li>Síndrome do Intestino Irritável (SII)</li>
+          <li>Refluxo Gastroesofágico</li>
+          <li>Gastrite</li>
+          <li>Obstipação</li>
+          <li>Dispepsia</li>
+          <li>Intolerância à Histamina</li>
+          <li>Outras que nos queira apresentar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Serviços -->
+  <section id="servicos" class="plain" aria-labelledby="h-servicos">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2 id="h-servicos">Três formas de comer melhor</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.500" y="3.500" width="17" height="21" rx="4"/><path d="M10 9.500h8M10 14h8M10 18.500h4.500"/></svg>
+          </div>
+          <h3>Subscrição de receitas</h3>
+          <p>Receitas adaptadas às suas necessidades, todas as semanas, com lista de compras incluída.</p>
+          <a class="btn ghost small" href="#interesse" data-servico="Subscrição de receitas">Quero saber mais</a>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3.500"/><circle cx="19.500" cy="11.500" r="2.800"/><path d="M3.500 23c0-3.600 2.900-6.500 6.500-6.500s6.500 2.900 6.500 6.500M18 17.200c.5-.1 1-.2 1.500-.2 2.800 0 5 2.200 5 5"/></svg>
+          </div>
+          <h3>Workshops e comunidade</h3>
+          <p>Cursos e encontros para aprender a cozinhar para si e para toda a família.</p>
+          <a class="btn ghost small" href="#interesse" data-servico="Workshops e comunidade">Quero saber mais</a>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 17.500A5 5 0 0 1 8 7.600a6 6 0 0 1 12 0 5 5 0 0 1-.5 9.900"/><path d="M8.500 15v8a1.500 1.500 0 0 0 1.500 1.500h8a1.500 1.500 0 0 0 1.500-1.500v-8M8.500 20.500h11"/></svg>
+          </div>
+          <h3>Cozinheiro em casa</h3>
+          <p>Um cozinheiro prepara as receitas em sua casa. Pode levar os ingredientes e as embalagens.</p>
+          <a class="btn ghost small" href="#interesse" data-servico="Cozinheiro em casa">Quero saber mais</a>
+        </article>
+      </div>
+      <p class="note">Preços e modalidades em breve.</p>
+
+      <div id="interesse" class="interest">
+        <div class="blob" style="width:300px;height:300px;background:#FBF9F4;top:-140px;left:-80px;opacity:.8"></div>
+        <h2>Diga-nos o que procura</h2>
+        <div>
+          <form class="form cols" data-msg="msg-interesse" onsubmit="demo(event,this)">
+            <div class="f">
+              <label for="i-nome">Nome</label>
+              <input id="i-nome" name="nome" type="text" autocomplete="name" required>
+            </div>
+            <div class="f">
+              <label for="i-email">Email</label>
+              <input id="i-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="f full">
+              <label for="i-servico">Serviço que lhe interessa</label>
+              <select id="i-servico" name="servico">
+                <option>Subscrição de receitas</option>
+                <option>Workshops e comunidade</option>
+                <option>Cozinheiro em casa</option>
+              </select>
+            </div>
+            <div class="full"><button class="btn" type="submit">Quero saber mais</button></div>
+          </form>
+          <p class="thanks" id="msg-interesse" role="status" tabindex="-1" hidden>
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E6F0E4"/><path d="M12.500 20.500l5 5 10-11" stroke="#4A6650" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Obrigado. Entramos em contacto em breve.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Questionário -->
+  <section id="questionario" class="field green has-blobs" aria-labelledby="h-quiz">
+    <div class="blob" style="width:440px;height:440px;background:#FBF9F4;top:-160px;left:-100px;opacity:.8"></div>
+    <div class="blob" style="width:380px;height:380px;background:#EDE9F6;bottom:-140px;right:-100px;opacity:.9"></div>
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2 id="h-quiz">Diga-nos quais são os seus objetivos e nós ajudamos</h2>
+        <p class="lead">Nove perguntas rápidas. As respostas são anónimas e ajudam-nos a preparar receitas e menus à sua medida.</p>
+      </div>
+      <div class="quiz">
+        <form class="form cols" data-msg="msg-quiz" onsubmit="demo(event,this)">
+          <fieldset class="f">
+            <legend class="q-label"><span class="num">1</span>Género</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="genero" value="Feminino"><span>Feminino</span></label>
+              <label class="chip"><input type="radio" name="genero" value="Masculino"><span>Masculino</span></label>
+            </div>
+          </fieldset>
+          <div class="f">
+            <label class="q-label" for="q2"><span class="num">2</span>Idade</label>
+            <input id="q2" name="idade" type="number" min="0" max="120" inputmode="numeric">
+          </div>
+          <div class="f full">
+            <label class="q-label" for="q3"><span class="num">3</span>Tem algum problema diagnosticado?</label>
+            <input id="q3" name="diagnostico" type="text">
+          </div>
+          <fieldset class="f full">
+            <legend class="q-label"><span class="num">4</span>Qual a maior dificuldade que sente?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="dificuldade" value="Refluxo"><span>Refluxo</span></label>
+              <label class="chip"><input type="checkbox" name="dificuldade" value="Síndrome do cólon irritável"><span>Síndrome do cólon irritável</span></label>
+              <label class="chip"><input type="checkbox" name="dificuldade" value="Intolerância à histamina"><span>Intolerância à histamina</span></label>
+              <label class="chip"><input type="checkbox" name="dificuldade" value="Dispepsia"><span>Dispepsia</span></label>
+              <label class="chip"><input type="checkbox" name="dificuldade" value="Encontrar receitas que sirvam para todos em casa"><span>Encontrar receitas que sirvam para todos em casa</span></label>
+              <label class="chip"><input type="checkbox" name="dificuldade" value="Outra"><span>Outra</span></label>
+            </div>
+          </fieldset>
+          <div class="f full">
+            <label class="q-label" for="q5"><span class="num">5</span>Quais os sintomas que sente mais frequentemente e que gostava de evitar?</label>
+            <textarea id="q5" name="sintomas" rows="3"></textarea>
+          </div>
+          <div class="f">
+            <label class="q-label" for="q6"><span class="num">6</span>Quais as refeições ou momentos do dia mais problemáticos?</label>
+            <input id="q6" name="momentos" type="text">
+          </div>
+          <div class="f">
+            <label class="q-label" for="q7"><span class="num">7</span>Tem intolerâncias conhecidas?</label>
+            <input id="q7" name="intolerancias" type="text">
+          </div>
+          <div class="f full">
+            <label class="q-label" for="q8"><span class="num">8</span>Indique, por favor, alimentos de que não gosta.</label>
+            <input id="q8" name="nao_gosta" type="text">
+          </div>
+          <fieldset class="f full">
+            <legend class="q-label"><span class="num">9</span>Quais os objetivos que pretende atingir com este serviço?</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="objetivos" value="Melhorias físicas"><span>Melhorias físicas</span></label>
+              <label class="chip"><input type="checkbox" name="objetivos" value="Receitas equilibradas"><span>Receitas equilibradas</span></label>
+              <label class="chip"><input type="checkbox" name="objetivos" value="Conveniência"><span>Conveniência</span></label>
+              <label class="chip"><input type="checkbox" name="objetivos" value="Mais saúde"><span>Mais saúde</span></label>
+              <label class="chip"><input type="checkbox" name="objetivos" value="Outro"><span>Outro</span></label>
+            </div>
+          </fieldset>
+          <div class="full quiz-foot"><button class="btn" type="submit">Enviar respostas</button></div>
+        </form>
+        <p class="thanks" id="msg-quiz" role="status" tabindex="-1" hidden>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FFFFFF"/><path d="M12.500 20.500l5 5 10-11" stroke="#4A6650" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Obrigado pelas suas respostas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Artigos -->
+  <section id="artigos" class="plain" aria-labelledby="h-artigos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-artigos">Artigos e dicas</h2>
+        <p class="lead">Informação útil sobre saúde digestiva, de entidades e especialistas.</p>
+      </div>
+      <div class="cards">
+        <div class="article">
+          <div class="ph"><span class="badge">Em breve</span>
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#43345A" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 46c-11-3.500-17-11.500-17-22 8-1 14 2 17 8 3-6 9-9 17-8 0 10.500-6 18.500-17 22zM28 32v14"/></svg>
+          </div>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="article">
+          <div class="ph"><span class="badge">Em breve</span>
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#4A6650" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="30" r="15"/><path d="M28 15c0-4 2.500-6.500 6.500-6.500C34.500 12.500 32 15 28 15zM21 30a7 7 0 0 1 7-7"/></svg>
+          </div>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="article">
+          <div class="ph"><span class="badge">Em breve</span>
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#43345A" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 26h36c0 10-8 18-18 18s-18-8-18-18zM22 12c-2 2.500 2 4.500 0 7M30 10c-2 2.500 2 4.500 0 7"/></svg>
+          </div>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Newsletter -->
+  <section id="newsletter" class="field lav has-blobs" aria-labelledby="h-news">
+    <div class="blob" style="width:420px;height:420px;background:#E6F0E4;top:-160px;left:20%;opacity:.8"></div>
+    <div class="blob" style="width:360px;height:360px;background:#FBF9F4;bottom:-160px;right:-60px;opacity:.8"></div>
+    <div class="wrap news">
+      <div>
+        <h2 id="h-news">Receba as novidades</h2>
+        <p class="lead">Dicas, receitas e novidades do projeto, diretamente no seu email.</p>
+        <form class="form" data-msg="msg-news" onsubmit="demo(event,this)">
+          <div class="f">
+            <label for="n-nome">Nome</label>
+            <input id="n-nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="f">
+            <label for="n-email">Email</label>
+            <input id="n-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="f">
+            <label for="n-tel">Telefone <span class="hint">(opcional, se quiser ser contactado por esta via)</span></label>
+            <input id="n-tel" name="telefone" type="tel" autocomplete="tel">
+          </div>
+          <div><button class="btn" type="submit">Subscrever</button></div>
+        </form>
+        <p class="thanks" id="msg-news" role="status" tabindex="-1" hidden>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E6F0E4"/><path d="M12.500 20.500l5 5 10-11" stroke="#4A6650" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Obrigado. A sua subscrição ficou registada.
+        </p>
+      </div>
+      <img class="news-photo" loading="lazy" src="https://images.unsplash.com/photo-1516211697506-8360dbcfe9a4?w=900&q=75&auto=format&fit=crop" width="900" height="900" alt="Legumes e ervas frescas dispostos em moldura sobre um fundo branco">
+    </div>
+  </section>
+
+  <!-- 7. Parceiros -->
+  <section class="partners" aria-labelledby="h-parceiros">
+    <div class="wrap">
+      <h2 id="h-parceiros">Parceiros</h2>
+      <ul class="logos">
+        <li>Logótipo</li>
+        <li>Logótipo</li>
+        <li>Logótipo</li>
+        <li>Logótipo</li>
+        <li>Logótipo</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#topo" aria-label="AlmaeGastro, voltar ao início">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <rect width="34" height="34" rx="12" fill="#E6F0E4"/>
+            <path d="M17 26.5c-5-1.6-8-5.4-8-10.4 3.6-.5 6.4.8 8 3.6 1.6-2.8 4.4-4.1 8-3.6 0 5-3 8.800-8 10.400z" fill="#43345A"/>
+            <circle cx="17" cy="10.500" r="3" fill="#4A6650"/>
+          </svg>
+          AlmaeGastro
+        </a>
+        <p>Comida para todos.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Navegação do rodapé">
+        <a href="#projeto">O projeto</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#questionario">Questionário</a>
+        <a href="#newsletter">Newsletter</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AlmaeGastro</span>
+      <span>Rascunho de design. Os formulários ainda não guardam dados.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function demo(e,f){
+  e.preventDefault();
+  var m=document.getElementById(f.getAttribute('data-msg'));
+  f.hidden=true;
+  if(m){m.hidden=false;m.focus({preventScroll:true});}
+}
+(function(){
+  var sel=document.getElementById('i-servico');
+  document.querySelectorAll('[data-servico]').forEach(function(a){
+    a.addEventListener('click',function(){ if(sel){ sel.value=a.getAttribute('data-servico'); } });
+  });
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  function close(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(){
+    var o=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',o?'true':'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+})();
+</script>
+</body>
+</html>
